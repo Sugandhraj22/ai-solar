@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Solar Dashboard</title>
+</head>
+<body style="background:black; color:white; font-family:sans-serif; text-align:center;">
+
+<h1>Solar Dashboard</h1>
+
+<p>Temperature: <span id="temp">--</span></p>
+<p>Status: <span id="status">--</span></p>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAJSOUNRH-x5AV6MBFzcBlG_r0G4Br0JnY",
+  authDomain: "ai-solar-a820e.firebaseapp.com",
+  databaseURL: "https://ai-solar-a820e-default-rtdb.firebaseio.com",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// 🔥 TEMP
+db.ref("live/temperature").on("value", snap => {
+  document.getElementById("temp").innerText = snap.val();
+});
+
+// 🔥 CONNECTION
+db.ref("system/connection").on("value", snap => {
+  const val = snap.val();
+  document.getElementById("status").innerText = val ? "CONNECTED" : "DISCONNECTED";
+});
+</script>
+
+</body>
+</html>

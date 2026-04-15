@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Solar Dashboard</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 24px;
+      }
+
+      .dashboard {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: #1e293b;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .label {
+        font-size: 14px;
+        color: #94a3b8;
+        margin-bottom: 8px;
+      }
+
+      .value {
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      #status.connected {
+        color: #22c55e;
+      }
+
+      #status.disconnected {
+        color: #ef4444;
+      }
+
+      .note {
+        margin-top: 24px;
+        background: #111827;
+        padding: 16px;
+        border-radius: 12px;
+        color: #cbd5e1;
+        line-height: 1.6;
+      }
+
+      code {
+        background: #1e293b;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <h1>AI-Based Solar Monitoring Dashboard</h1>
+
+      <div class="grid">
+        <div class="card">
+          <div class="label">Temperature</div>
+          <div class="value" id="temp">-- °C</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Voltage</div>
+          <div class="value" id="voltage">-- V</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Current</div>
+          <div class="value" id="current">-- A</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Power</div>
+          <div class="value" id="power">-- W</div>
+        </div>
+
+        <div class="card">
+          <div class="label">Connection Status</div>
+          <div class="value disconnected" id="status">DISCONNECTED</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Manual Test in Firebase Console:</strong><br />
+        1. Open Firebase Realtime Database.<br />
+        2. In <code>live</code>, add/update:
+        <code>temperature</code>, <code>voltage</code>, <code>current</code>, <code>power</code><br />
+        3. In <code>system</code>, set <code>connection</code> to
+        <code>CONNECTED</code> or <code>DISCONNECTED</code><br />
+        4. This page will update automatically without refresh.
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="/firebase-config.js"></script>
+
+    <script>
+      if (!window.firebaseConfig) {
+        console.error("Firebase config not found. Create public/firebase-config.js first.");
+      } else {
+        firebase.initializeApp(window.firebaseConfig);
+
+        const db = firebase.database();
+        const tempEl = document.getElementById("temp");
+        const voltageEl = document.getElementById("voltage");
+        const currentEl = document.getElementById("current");
+        const powerEl = document.getElementById("power");
+        const statusEl = document.getElementById("status");
+
+        db.ref("live").on(
+          "value",
+          function (snapshot) {
+            const data = snapshot.val() || {};
+
+            tempEl.innerText =
+              data.temperature !== undefined ? data.temperature + " °C" : "-- °C";
+            voltageEl.innerText =
+              data.voltage !== undefined ? data.voltage + " V" : "-- V";
+            currentEl.innerText =
+              data.current !== undefined ? data.current + " A" : "-- A";
+            powerEl.innerText =
+              data.power !== undefined ? data.power + " W" : "-- W";
+          },
+          function (error) {
+            console.error("Live data error:", error);
+          }
+        );
+
+        db.ref("system/connection").on(
+          "value",
+          function (snapshot) {
+            const status = snapshot.val() || "DISCONNECTED";
+
+            statusEl.innerText = status;
+
+            if (status === "CONNECTED") {
+              statusEl.classList.remove("disconnected");
+              statusEl.classList.add("connected");
+            } else {
+              statusEl.classList.remove("connected");
+              statusEl.classList.add("disconnected");
+            }
+          },
+          function (error) {
+            console.error("Connection status error:", error);
+            statusEl.innerText = "DISCONNECTED";
+            statusEl.classList.remove("connected");
+            statusEl.classList.add("disconnected");
+          }
+        );
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "solarMonitoring": {
+    "live": {
+      "sensors": {
+        "voltage": 18.7,
+        "current": 2.45,
+        "power": 45.82,
+        "temperature": 32.4,
+        "updatedAt": "2026-04-15T10:12:33.000Z"
+      },
+      "tracker": {
+        "ldr": [412, 428, 407, 435],
+        "servo_horizontal": 92,
+        "servo_vertical": 47,
+        "alignmentEfficiency": 95.4
+      },
+      "alerts": {
+        "overheat": {
+          "active": false,
+          "message": "Temperature is within safe operating range."
+        },
+        "fault": {
+          "active": false,
+          "message": "No electrical fault detected."
+        },
+        "activeCount": 0,
+        "generatedAt": "2026-04-15T10:12:33.000Z"
+      },
+      "ai": {
+        "efficiency": 45.82,
+        "panelHealth": "stable",
+        "alignmentEfficiency": 95.4,
+        "suggestions": [
+          "System is operating normally. Keep sampling and monitor trend history."
+        ],
+        "generatedAt": "2026-04-15T10:12:33.000Z"
+      },
+      "system": {
+        "connection": "CONNECTED",
+        "lastSeen": 1776247953000
+      }
+    },
+    "system": {
+      "connection": "CONNECTED",
+      "lastSeen": 1776247953000,
+      "updatedAt": "2026-04-15T10:12:33.000Z"
+    },
+    "tracker": {
+      "latest": {
+        "ldr": [412, 428, 407, 435],
+        "servo_horizontal": 92,
+        "servo_vertical": 47,
+        "alignmentEfficiency": 95.4
+      }
+    },
+    "alerts": {
+      "latest": {
+        "overheat": {
+          "active": false,
+          "message": "Temperature is within safe operating range."
+        },
+        "fault": {
+          "active": false,
+          "message": "No electrical fault detected."
+        },
+        "activeCount": 0,
+        "generatedAt": "2026-04-15T10:12:33.000Z"
+      }
+    },
+    "ai": {
+      "live": {
+        "efficiency": 45.82,
+        "panelHealth": "stable",
+        "alignmentEfficiency": 95.4,
+        "suggestions": [
+          "System is operating normally. Keep sampling and monitor trend history."
+        ],
+        "generatedAt": "2026-04-15T10:12:33.000Z"
+      }
+    },
+    "history": {
+      "today": {
+        "2026-04-15": {
+          "2026_04_15T10_12_33_000Z": {
+            "timestamp": "2026-04-15T10:12:33.000Z",
+            "sensors": {
+              "voltage": 18.7,
+              "current": 2.45,
+              "power": 45.82,
+              "temperature": 32.4
+            },
+            "tracker": {
+              "ldr": [412, 428, 407, 435],
+              "servo_horizontal": 92,
+              "servo_vertical": 47
+            },
+            "alerts": {
+              "overheat": false,
+              "fault": false
+            },
+            "ai": {
+              "efficiency": 45.82,
+              "panelHealth": "stable",
+              "alignmentEfficiency": 95.4,
+              "suggestions": [
+                "System is operating normally. Keep sampling and monitor trend history."
+              ]
+            }
+          }
+        }
+      },
+      "last7Days": {
+        "2026-04-15": {
+          "2026_04_15T10_12_33_000Z": {
+            "timestamp": "2026-04-15T10:12:33.000Z"
+          }
+        }
+      },
+      "last30Days": {
+        "2026-04-15": {
+          "2026_04_15T10_12_33_000Z": {
+            "timestamp": "2026-04-15T10:12:33.000Z"
+          }
+        }
+      }
+    }
+  }
+}
