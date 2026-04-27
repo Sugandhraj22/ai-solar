@@ -10,7 +10,6 @@ import LdrPanel from "./ldr-panel";
 import PredictionPanel from "./prediction-panel";
 import MpptPanel from "./mppt-panel";
 import IntelligencePanel from "./intelligence-panel";
-import ConnectionIndicator from "./connection-indicator";
 import { formatNumber, getAlerts } from "../lib/solar-data";
 import { buildPrediction } from "../lib/prediction";
 import { buildMpptMetrics } from "../lib/mppt";
@@ -78,7 +77,6 @@ export default function DashboardShell() {
 
   return (
     <main className="mx-auto min-h-screen max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <ConnectionIndicator connectionStatus={connectionStatus} />
       <div className="space-y-6">
         <Header
           theme={theme}

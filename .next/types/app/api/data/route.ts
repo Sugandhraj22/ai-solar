@@ -1,4 +1,4 @@
-// File: /Users/sugandhraj/Desktop/ /app/api/data/route.js
+// File: /Users/sugandhraj/Desktop/ai solar/app/api/data/route.js
 import * as entry from '../../../../../app/api/data/route.js'
 import type { NextRequest } from 'next/server.js'
 
