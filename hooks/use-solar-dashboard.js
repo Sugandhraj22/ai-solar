@@ -5,7 +5,7 @@ import { createReading, HISTORY_LIMIT, REFRESH_MS } from "../lib/solar-data";
 
 async function fetchSolarData() {
   try {
-    const response = await fetch("/api/data", {
+    const response = await fetch(`/api/data?nocache=${Date.now()}`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
     });
